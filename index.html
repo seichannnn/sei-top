@@ -29,6 +29,12 @@
     <!-- Google Fonts for Premium Apple-like look -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
     
+    <!-- Vercel Web Analytics -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    
     <style>
         /* STREAMING_CHUNK: 基本スタイルの定義 */
         /* AppleのSF Pro / macOSシステムを意識した、最高のフォント設計 */
@@ -486,7 +492,7 @@
         const confirmYesBtn = document.getElementById('confirm-yes-btn');
         const confirmNoBtn = document.getElementById('confirm-no-btn');
 
-        /* STREAMING_CHUNK: ローカルストレージへのセーブ・ロード処理 */
+        /* STREAMING_CHUNK: ローカルストレージへの��ーブ・ロード処理 */
         // --- 状態管理: 保存＆ロード (ローカルストレージに完全保存) ---
         function loadState() {
             const saved = localStorage.getItem('quiet_start_page_state_v5');
