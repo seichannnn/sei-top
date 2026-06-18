@@ -33,8 +33,13 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// オフライン対応用のフェッチハンドラ (ネットワークファースト、失敗時にキャッシュを使用)
+// オフライン対応用のフェッチハンドラ
 self.addEventListener('fetch', (event) => {
+  // ブラウザ拡張機能（chrome-extension://など）からのリクエストを意図的に除外し、ネットワークエラーを回避する
+  if (!event.request.url.startsWith('http://') && !event.request.url.startsWith('https://')) {
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {

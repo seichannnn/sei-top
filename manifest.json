@@ -1,15 +1,15 @@
-{{
+{
   "short_name": "sei-Top",
   "name": "sei-Top",
   "icons": [
     {
-      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxOTIgMTkyJyBmaWxsPSdub25lJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzQyJyBmaWxsPScjMTgxODFiJy8+PGNpcmNsZSBjeD0nOTYnIGN5PSc5Nicgcj0nMzgnIHN0cm9rZT0nI2RmYmE3Mycgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtZGFzaGFycmF5PScxMiA2Jy8+PGNpcmNsZSBjeD0nOTYnIGN5PSc5Nicgcj0nMTggbS9maWxsPScjZGZiYTczJy8+PC9zdmc+",
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxOTIgMTkyJyBmaWxsPSdub25lJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzQyJyBmaWxsPScjMTgxODFiJy8+PGNpcmNsZSBjeD0nOTYnIGN5PSc5Nicgcj0nMzgnIHN0cm9rZT0nI2RmYmE3Mycgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtZGFzaGFycmF5PScxMiA2Jy8+PGNpcmNsZSBjeD0nOTYnIGN5PSc5Nicgcj0nMTgnIGZpbGw9JyNkZmJhNzMnLz48L3N2Zz4=",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJyBmaWxsPSdub25lJz48cmVjdCB3aWR0aD0nUxInIGhlaWdodD0nNTEyJyByeD0nMTEyJyBmaWxsPScjMTgxODFiJy8+PGNpcmNsZSBjeD0nMjU2JyBjeT0nMjU2JyByPScxMDAnIHN0cm9rZT0nI2RmYmE3Mycgc3Ryb2tlLXdpZHRoPScxMCcgc3Ryb2tlLWRhc2hhcnJheT0nMzAgMTUnLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjQ4IiBmaWxsPSIjZGZiYTczIi8+PC9zdmc+",
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJyBmaWxsPSdub25lJz48cmVjdCB3aWR0aD0nNTEyJyBoZWlnaHQ9JzUxMicgcng9JzExMicgZmlsbD0nIzE4MTgxYicvPjxjaXJjbGUgY3g9JzI1NicgY3k9JzI1Nicgcj0nMTAwJyBzdHJva2U9JyNkZmJhNzMnIHN0cm9rZS13aWR0aD0nMTAnIHN0cm9rZS1kYXNoYXJyYXk9JzMwIDE1Jy8+PGNpcmNsZSBjeD0nMjU2JyBjeT0nMjU2JyByPSc0OCcgZmlsbD0nI2RmYmE3MycvPjwvc3ZnPg==",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"

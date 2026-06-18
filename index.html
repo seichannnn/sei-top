@@ -11,9 +11,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="sei-Top">
     
-    <!-- ファビコン404回避のためのデフォルトインラインファビコン -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJyBmaWxsPSdub25lJz48cmVjdCB3aWR0aD0nMTAwJyBoZWlnaHQ9JzEwMCcgcng9JzIyJyBmaWxsPScjMTgxODFiJy8+PGNpcmNsZSBjeD0nNTAnIGN5PSc5MCcgcj0nMjAnIHN0cm9rZT0nI2RmYmE3Mycgc3Ryb2tlLXdpZHRoPScyJyBzdHJva2UtZGFzaGFycmF5PSc2IDMnLz48Y2lyY2xlIGN4PSc1MCcgY3k9JzUwJyByPScxMCcgZmlsbD0nI2RmYmE3YycvPjwvc3ZnPg==">
-    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxOTIgMTkyJyBmaWxsPSdub25lJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzQyJyBmaWxsPScjMTgxODFiJy8+PGNpcmNsZSBjeD0nOTYnIGN5PSc5Nicgcj0nMzgnIHN0cm9rZT0nI2RmYmE3Mycgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtZGFzaGFycmF5PScxMiA2Jy8+PGNpcmNsZSBjeD0nOTYnIGN5PSc5Nicgcj0nMTgnIGZpbGw9JyNkZmJhNzMnLzUvc3ZnPg==">
+    <!-- ファビコン404およびPWAインストール要件を満たすインラインアイコン -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJyBmaWxsPSdub25lJz48cmVjdCB3aWR0aD0nMTAwJyBoZWlnaHQ9JzEwMCcgcng9JzIyJyBmaWxsPScjMTgxODFiJy8+PGNpcmNsZSBjeD0nNTAnIGN5PSc1MCcgcj0nMjAnIHN0cm9rZT0nI2RmYmE3Mycgc3Ryb2tlLXdpZHRoPScyJyBzdHJva2UtZGFzaGFycmF5PSc2IDMnLz48Y2lyY2xlIGN4PSc1MCcgY3k9JzUwJyByPScxMCcgZmlsbD0nI2RmYmE3MycvPjwvc3ZnPg==">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxOTIgMTkyJyBmaWxsPSdub25lJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzQyJyBmaWxsPScjMTgxODFiJy8+PGNpcmNsZSBjeD0nOTYnIGN5PSc5Nicgcj0nMzgnIHN0cm9rZT0nI2RmYmE3Mycgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtZGFzaGFycmF5PScxMiA2Jy8+PGNpcmNsZSBjeD0nOTYnIGN5PSc5Nicgcj0nMTgnIGZpbGw9JyNkZmJhNzMnLz48L3N2Zz4=">
     
     <!-- ウェブアプリマニフェストの読み込み -->
     <link rel="manifest" href="manifest.json">
@@ -21,7 +21,6 @@
     <!-- Tailwind CSS (CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        /* STREAMING_CHUNK: Tailwind CSSの初期設定 */
         // CDN版のTailwind CSSでクラス駆動のダークモードを有効化
         tailwind.config = {
             darkMode: 'class',
@@ -33,8 +32,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
     
     <style>
-        /* STREAMING_CHUNK: 基本スタイルの定義 */
-        /* AppleのSF Pro / macOSシステムを意識した、最高のフォント設計 */
+        /* AppleのSF Pro / macOSシステムを意識したフォント設計 */
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -121,7 +119,7 @@
             scrollbar-width: none;
         }
 
-        /* シームレスなロード・フェードイン（Staggered Fade-in） */
+        /* シームレスなロード・フェードイン */
         .fade-in-stagger {
             animation: fadeInStagger 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
@@ -246,7 +244,7 @@
             <div id="search-container" class="w-full max-w-lg mb-24 px-2 fade-in-stagger" style="animation-delay: 450ms;">
                 <form id="search-form" class="relative flex items-center group">
                     <!-- 検索アイコン（フォーカス時にくるっと回る） -->
-                    <div class="absolute left-5 text-zinc-550 group-focus-within:text-zinc-900 dark:group-focus-within:text-white transition-all duration-500 group-focus-within:rotate-90">
+                    <div class="absolute left-5 text-zinc-555 group-focus-within:text-zinc-900 dark:group-focus-within:text-white transition-all duration-500 group-focus-within:rotate-90">
                         <i data-lucide="search" class="w-4.5 h-4.5" style="stroke-width: 1.8;"></i>
                     </div>
                     
@@ -785,7 +783,6 @@
         }
 
         /* STREAMING_CHUNK: ブックマーク編集モーダル処理 */
-        // モーダルオープン時のバネ拡大アニメーション
         function openBookmarkModal(editId = null) {
             bookmarkModal.classList.remove('hidden');
             setTimeout(() => {
@@ -894,7 +891,8 @@
         confirmNoBtn.addEventListener('click', closeConfirm);
 
 
-        /* STREAMING_CHUNK: 各種イベントリスナー登録 --- */
+        /* STREAMING_CHUNK: 各種イベントリスナー登録 */
+        // --- 各種イベントリスト ---
 
         // カラーパレット
         colorSelectorContainer.addEventListener('click', (e) => {
