@@ -3,14 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiet Portal</title>
+    <title>sei-Top</title>
     
-    <!-- PWA用の各種メタタグ設定 -->
+    <!-- PWA用の最新の標準メタタグ設定 -->
     <meta name="theme-color" content="#18181b">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Quiet Portal">
-    <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'><rect width='100' height='100' rx='22' fill='%2318181b'/><circle cx='50' cy='50' r='20' stroke='%23dfba73' stroke-width='2' stroke-dasharray='6 3'/><circle cx='50' cy='50' r='10' fill='%23dfba73'/></svg>">
+    <meta name="apple-mobile-web-app-title" content="sei-Top">
+    
+    <!-- ファビコン404回避のためのデフォルトインラインファビコン -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJyBmaWxsPSdub25lJz48cmVjdCB3aWR0aD0nMTAwJyBoZWlnaHQ9JzEwMCcgcng9JzIyJyBmaWxsPScjMTgxODFiJy8+PGNpcmNsZSBjeD0nNTAnIGN5PSc5MCcgcj0nMjAnIHN0cm9rZT0nI2RmYmE3Mycgc3Ryb2tlLXdpZHRoPScyJyBzdHJva2UtZGFzaGFycmF5PSc2IDMnLz48Y2lyY2xlIGN4PSc1MCcgY3k9JzUwJyByPScxMCcgZmlsbD0nI2RmYmE3YycvPjwvc3ZnPg==">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxOTIgMTkyJyBmaWxsPSdub25lJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzQyJyBmaWxsPScjMTgxODFiJy8+PGNpcmNsZSBjeD0nOTYnIGN5PSc5Nicgcj0nMzgnIHN0cm9rZT0nI2RmYmE3Mycgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtZGFzaGFycmF5PScxMiA2Jy8+PGNpcmNsZSBjeD0nOTYnIGN5PSc5Nicgcj0nMTgnIGZpbGw9JyNkZmJhNzMnLzUvc3ZnPg==">
     
     <!-- ウェブアプリマニフェストの読み込み -->
     <link rel="manifest" href="manifest.json">
@@ -76,13 +79,13 @@
         }
 
         @keyframes float-slow {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(100px, 60px) scale(1.15); }
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            100% { transform: translate(100px, 60px) scale(1.15) rotate(15deg); }
         }
 
         @keyframes float-slow-reverse {
-            0% { transform: translate(0, 0) scale(1.1); }
-            100% { transform: translate(-80px, -100px) scale(0.9); }
+            0% { transform: translate(0, 0) scale(1.1) rotate(0deg); }
+            100% { transform: translate(-80px, -100px) scale(0.9) rotate(-15deg); }
         }
 
         /* macOS/iOSライクな極上のアニメーション曲線（Spring/スプリングの心地よいバネ感） */
@@ -102,10 +105,10 @@
             border-color: var(--accent-border, rgba(255, 255, 255, 0.15));
             background: var(--panel-bg-hover, rgba(255, 255, 255, 0.05));
             box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.25), 0 0 20px var(--accent-glow-hover, rgba(223, 186, 115, 0.05));
-            transform: scale(1.03) translateY(-2.5px);
+            transform: scale(1.03) translateY(-2.5px) rotate(0.8deg); /* わずかに傾く（チルト）エフェクト */
         }
         .apple-panel:active {
-            transform: scale(0.97) translateY(0px);
+            transform: scale(0.96) translateY(0px) rotate(0deg);
             transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -143,7 +146,8 @@
             }
             50% {
                 opacity: 1;
-                text-shadow: 0 0 40px rgba(255, 255, 255, 0.08);
+                text-shadow: 0 0 45px rgba(255, 255, 255, 0.09);
+                transform: scale(1.015);
             }
             100% {
                 opacity: 0.95;
@@ -156,18 +160,40 @@
 
         /* 時間が変わる瞬間のシームレスな縦スライド・フェードアニメーション（iOS風） */
         .digit-animate {
-            animation: digit-flip 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: digit-flip 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
         @keyframes digit-flip {
             0% {
                 opacity: 0;
-                transform: translateY(-12px);
-                filter: blur(2px);
+                transform: translateY(-16px) scale(0.95);
+                filter: blur(3px);
             }
             100% {
                 opacity: 1;
-                transform: translateY(0);
+                transform: translateY(0) scale(1);
                 filter: blur(0);
+            }
+        }
+
+        /* コロンのネオン風ソフトブレス点滅 */
+        @keyframes soft-pulse {
+            0%, 100% { opacity: 0.35; filter: drop-shadow(0 0 0px var(--accent-color)); }
+            50% { opacity: 1; filter: drop-shadow(0 0 8px var(--accent-color)); }
+        }
+        .animate-soft-pulse {
+            animation: soft-pulse 2s infinite ease-in-out;
+        }
+
+        /* ブックマークグリッド出現用の子要素遅延アニメーション */
+        .bookmark-enter {
+            opacity: 0;
+            transform: scale(0.9) translateY(15px);
+            animation: bookmark-pop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes bookmark-pop {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
             }
         }
     </style>
@@ -183,18 +209,18 @@
         
         <!-- ヘッダー -->
         <header class="w-full flex justify-between items-center pb-6 mb-12 border-b border-zinc-200/20 dark:border-white/5 fade-in-stagger" style="animation-delay: 100ms;">
-            <div class="flex items-center gap-3">
-                <!-- Appleシグナル風オリジナルSVGロゴアイコン（滑らかな360度回転） -->
-                <svg class="w-5 h-5 transition-transform duration-1000 ease-out hover:rotate-[360deg]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div class="flex items-center gap-3 group">
+                <!-- Appleシグナル風オリジナルSVGロゴアイコン（ホバーでなめらかに回転し、少しバネで跳ねる） -->
+                <svg class="w-5 h-5 transition-transform duration-[900ms] cubic-bezier(0.16, 1, 0.3, 1) group-hover:rotate-[360deg] group-hover:scale-110" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="6" class="text-zinc-400 dark:text-zinc-600"/>
                     <circle cx="50" cy="50" r="22" stroke="var(--accent-color)" stroke-width="6" stroke-dasharray="10 5"/>
                     <circle cx="50" cy="50" r="8" fill="var(--accent-color)"/>
                 </svg>
-                <span class="text-[9px] font-mono-minimal tracking-[0.25em] text-zinc-500/85 uppercase select-none">Quiet Portal</span>
+                <span class="text-[9px] font-mono-minimal tracking-[0.25em] text-zinc-500/85 uppercase select-none group-hover:text-zinc-300 transition-colors duration-500">Quiet Portal</span>
             </div>
 
             <!-- 高級感あふれる設定メニューボタン -->
-            <button id="settings-toggle-btn" class="px-3.5 py-1.5 rounded-full border border-zinc-200/50 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10 bg-white/20 dark:bg-white/[0.02] hover:bg-white/40 dark:hover:bg-white/[0.04] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white apple-transition flex items-center gap-2 text-[9px] font-mono-minimal tracking-widest active:scale-95" title="Preferences">
+            <button id="settings-toggle-btn" class="px-3.5 py-1.5 rounded-full border border-zinc-200/50 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10 bg-white/20 dark:bg-white/[0.02] hover:bg-white/40 dark:hover:bg-white/[0.04] text-zinc-600 dark:text-zinc-400 hover:text-white apple-transition flex items-center gap-2 text-[9px] font-mono-minimal tracking-widest active:scale-95 hover:rotate-1" title="Preferences">
                 <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" style="stroke-width: 1.5;"></i>
                 <span>PREFERENCES</span>
             </button>
@@ -205,13 +231,13 @@
             
             <!-- 時計・日付（Appleタイポグラフィ：呼吸する極薄アニメーション ＆ 変わる瞬間だけのデジタルフリップ） -->
             <div id="clock-container" class="text-center mb-16 select-none apple-transition fade-in-stagger" style="animation-delay: 250ms;">
-                <h1 id="clock" class="text-[5.5rem] sm:text-[7rem] md:text-[8.5rem] font-[100] tracking-tighter text-zinc-900 dark:text-white font-apple-clock leading-none drop-shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:scale-[1.03] transition-transform duration-[800ms] ease-out animate-clock-breath flex justify-center items-baseline">
+                <h1 id="clock" class="text-[5.5rem] sm:text-[7rem] md:text-[8.5rem] font-[100] tracking-tighter text-zinc-900 dark:text-white font-apple-clock leading-none drop-shadow-[0_12px_40px_rgba(0,0,0,0.15)] hover:scale-[1.03] transition-transform duration-[800ms] ease-out animate-clock-breath flex justify-center items-baseline">
                     <span id="clock-ampm" class="text-lg sm:text-2xl font-normal tracking-wide text-zinc-450 dark:text-zinc-550 mr-4 hidden select-none"></span>
                     <span id="clock-hours" class="inline-block transition-transform">00</span>
-                    <span id="clock-colon" class="inline-block px-1 select-none animate-pulse">:</span>
+                    <span id="clock-colon" class="inline-block px-1 select-none animate-soft-pulse">:</span>
                     <span id="clock-minutes" class="inline-block transition-transform">00</span>
                 </h1>
-                <p id="date-string" class="text-xs font-semibold tracking-[0.25em] text-zinc-400 dark:text-zinc-500 mt-5 uppercase apple-transition" style="animation: fadeInStagger 1.4s cubic-bezier(0.16, 1, 0.3, 1) 400ms both;">
+                <p id="date-string" class="text-xs font-semibold tracking-[0.25em] text-zinc-450 dark:text-zinc-500 mt-5 uppercase apple-transition hover:tracking-[0.3em] duration-700 cursor-default select-none">
                     ---- . -- . --
                 </p>
             </div>
@@ -219,18 +245,18 @@
             <!-- 検索窓（Spotlight検索風：完全に一体感のあるデザイン、白さを排除したシームレス設計） -->
             <div id="search-container" class="w-full max-w-lg mb-24 px-2 fade-in-stagger" style="animation-delay: 450ms;">
                 <form id="search-form" class="relative flex items-center group">
-                    <!-- 検索アイコン -->
-                    <div class="absolute left-5 text-zinc-400 group-focus-within:text-zinc-855 dark:group-focus-within:text-white transition-colors duration-500">
+                    <!-- 検索アイコン（フォーカス時にくるっと回る） -->
+                    <div class="absolute left-5 text-zinc-550 group-focus-within:text-zinc-900 dark:group-focus-within:text-white transition-all duration-500 group-focus-within:rotate-90">
                         <i data-lucide="search" class="w-4.5 h-4.5" style="stroke-width: 1.8;"></i>
                     </div>
                     
                     <!-- シームレス入力欄 -->
                     <input type="text" name="q" placeholder="Explore with Google..." required autocomplete="off"
-                        class="w-full py-4 pl-12 pr-14 bg-zinc-900/5 dark:bg-white/[0.02] border border-black/10 dark:border-white/5 focus:border-zinc-300 dark:focus:border-zinc-700 focus:bg-white/80 dark:focus:bg-black/50 rounded-2xl text-sm apple-transition text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-black/10 dark:focus:ring-white/10 shadow-lg group-focus-within:shadow-xl font-medium" />
+                        class="w-full py-4 pl-12 pr-14 bg-zinc-900/5 dark:bg-white/[0.02] border border-black/10 dark:border-white/5 focus:border-zinc-350 dark:focus:border-zinc-700 focus:bg-white/90 dark:focus:bg-black/40 rounded-2xl text-sm apple-transition text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-550 focus:outline-none focus:ring-2 focus:ring-black/5 dark:focus:ring-white/5 shadow-lg group-focus-within:shadow-2xl font-medium group-focus-within:scale-[1.015]" />
                     
-                    <!-- スマート送信矢印ボタン（白浮きを完全排除、フォーカス時にスッと浮き出す） -->
+                    <!-- スマート送信矢印ボタン（フォーカス時にスッと右にスライドして浮き出す） -->
                     <button type="submit" 
-                        class="absolute right-3.5 p-2 rounded-xl text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-white group-focus-within:text-zinc-900 dark:group-focus-within:text-white active:scale-75 transition-all duration-300 group-focus-within:translate-x-1"
+                        class="absolute right-3.5 p-2 rounded-xl text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-white group-focus-within:text-zinc-900 dark:group-focus-within:text-white active:scale-75 transition-all duration-300 group-focus-within:translate-x-1.5"
                         title="Search">
                         <i data-lucide="arrow-right" class="w-4.5 h-4.5" style="stroke-width: 2.2;"></i>
                     </button>
@@ -244,7 +270,7 @@
                         <i data-lucide="compass" class="w-3.5 h-3.5" style="color: var(--accent-color); stroke-width: 1.5;"></i>
                         Saved Portals
                     </h2>
-                    <button id="add-bookmark-btn" class="text-[8px] font-mono-minimal tracking-widest px-3 py-1.5 rounded-full border border-zinc-200/50 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10 bg-white/20 dark:bg-white/[0.02] text-zinc-650 dark:text-zinc-400 transition-all hover:text-zinc-900 dark:hover:text-white active:scale-90">
+                    <button id="add-bookmark-btn" class="text-[8px] font-mono-minimal tracking-widest px-3 py-1.5 rounded-full border border-zinc-200/50 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10 bg-white/20 dark:bg-white/[0.02] text-zinc-650 dark:text-zinc-400 transition-all hover:text-zinc-900 dark:hover:text-white active:scale-90 hover:scale-105">
                         <i data-lucide="plus" class="w-3 h-3" style="stroke-width: 1.5;"></i> ADD NODES
                     </button>
                 </div>
@@ -321,7 +347,7 @@
             <div>
                 <h3 class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-3 font-mono-minimal">// VISUAL MODE</h3>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button id="theme-dark-btn" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-black/5 dark:border-white/10 font-mono-minimal text-[9px] text-zinc-500 dark:text-zinc-300 bg-transparent hover:bg-black/5 dark:hover:bg-white/5 tracking-wider active:scale-95">
+                    <button id="theme-dark-btn" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-black/5 dark:border-white/10 font-mono-minimal text-[9px] text-zinc-300 bg-transparent hover:bg-black/5 dark:hover:bg-white/5 tracking-wider active:scale-95">
                         DARK [黒]
                     </button>
                     <button id="theme-light-btn" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-black/10 dark:border-white/5 font-mono-minimal text-[9px] text-zinc-500 dark:text-zinc-300 bg-transparent hover:bg-black/5 dark:hover:bg-white/5 tracking-wider active:scale-95">
@@ -458,7 +484,6 @@
         const settingsToggleBtn = document.getElementById('settings-toggle-btn');
         const settingsSidebar = document.getElementById('settings-sidebar');
         const settingsCloseBtn = document.getElementById('settings-close-btn');
-        const currentYearEl = document.getElementById('current-year');
         const bookmarksGrid = document.getElementById('bookmarks-grid');
         
         const addBookmarkBtn = document.getElementById('add-bookmark-btn');
@@ -499,7 +524,7 @@
             }
         }
 
-        // ステートをブラウザの安全な領域に保存する
+        // ステート保存
         function saveState() {
             localStorage.setItem('quiet_start_page_state_v5', JSON.stringify(appState));
         }
@@ -693,14 +718,16 @@
                 bookmarksGrid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 px-2";
             }
 
-            appState.bookmarks.forEach(bm => {
+            appState.bookmarks.forEach((bm, index) => {
                 let targetUrl = bm.url;
                 if (!/^https?:\/\//i.test(targetUrl)) {
                     targetUrl = 'https://' + targetUrl;
                 }
 
                 const card = document.createElement('div');
-                card.className = "group relative p-3 rounded-2xl apple-panel apple-transition flex items-center gap-3 active:scale-95 duration-200 cursor-pointer";
+                // 遅延アニメーションクラス（bookmark-enter）を追加して、Launchpad風に時間差出現させる
+                card.className = "group relative p-3 rounded-2xl apple-panel apple-transition flex items-center gap-3 active:scale-95 duration-200 cursor-pointer bookmark-enter";
+                card.style.animationDelay = `${index * 60}ms`; // 1個あたり60msずつずらして出現
                 
                 card.innerHTML = `
                     <a href="${targetUrl}" class="flex items-center gap-2.5 flex-grow min-w-0" target="_blank" rel="noopener noreferrer">
@@ -758,6 +785,7 @@
         }
 
         /* STREAMING_CHUNK: ブックマーク編集モーダル処理 */
+        // モーダルオープン時のバネ拡大アニメーション
         function openBookmarkModal(editId = null) {
             bookmarkModal.classList.remove('hidden');
             setTimeout(() => {
@@ -866,8 +894,7 @@
         confirmNoBtn.addEventListener('click', closeConfirm);
 
 
-        /* STREAMING_CHUNK: 各種イベントリスナー登録 */
-        // --- 各種イベントリスト ---
+        /* STREAMING_CHUNK: 各種イベントリスナー登録 --- */
 
         // カラーパレット
         colorSelectorContainer.addEventListener('click', (e) => {
