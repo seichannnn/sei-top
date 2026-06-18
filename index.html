@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ja" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiet Portal</title>
+    
+    <!-- PWA用の各種メタタグ設定 -->
+    <meta name="theme-color" content="#18181b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Quiet Portal">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'><rect width='100' height='100' rx='22' fill='%2318181b'/><circle cx='50' cy='50' r='20' stroke='%23dfba73' stroke-width='2' stroke-dasharray='6 3'/><circle cx='50' cy='50' r='10' fill='%23dfba73'/></svg>">
+    
+    <!-- ウェブアプリマニフェストの読み込み -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        /* STREAMING_CHUNK: Tailwind CSSの初期設定 */
+        // CDN版のTailwind CSSでクラス駆動のダークモードを有効化
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts for Premium Apple-like look -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* STREAMING_CHUNK: 基本スタイルの定義 */
+        /* AppleのSF Pro / macOSシステムを意識した、最高のフォント設計 */
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .font-apple-clock {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.04em;
+        }
+        .font-mono-minimal {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* macOS Sequoia/Sonoma風の有機的で滑らかなオーラ背景 */
+        .aurora-bg-1 {
+            position: fixed;
+            width: 850px;
+            height: 850px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-glow, rgba(223, 186, 115, 0.12)) 0%, transparent 70%);
+            top: -25%;
+            left: -15%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(140px);
+            animation: float-slow 28s infinite alternate ease-in-out;
+            transition: background 1.2s ease;
+        }
+
+        .aurora-bg-2 {
+            position: fixed;
+            width: 750px;
+            height: 750px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-glow-sub, rgba(139, 163, 206, 0.05)) 0%, transparent 75%);
+            bottom: -20%;
+            right: -15%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(140px);
+            animation: float-slow-reverse 32s infinite alternate ease-in-out;
+            transition: background 1.2s ease;
+        }
+
+        @keyframes float-slow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 60px) scale(1.15); }
+        }
+
+        @keyframes float-slow-reverse {
+            0% { transform: translate(0, 0) scale(1.1); }
+            100% { transform: translate(-80px, -100px) scale(0.9); }
+        }
+
+        /* macOS/iOSライクな極上のアニメーション曲線（Spring/スプリングの心地よいバネ感） */
+        .apple-transition {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 磨き抜かれたiCloud風「プレミアム・グラスモルフィズム」 */
+        .apple-panel {
+            background: var(--panel-bg, rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.04));
+            box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.1);
+        }
+        .apple-panel:hover {
+            border-color: var(--accent-border, rgba(255, 255, 255, 0.15));
+            background: var(--panel-bg-hover, rgba(255, 255, 255, 0.05));
+            box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.25), 0 0 20px var(--accent-glow-hover, rgba(223, 186, 115, 0.05));
+            transform: scale(1.03) translateY(-2.5px);
+        }
+        .apple-panel:active {
+            transform: scale(0.97) translateY(0px);
+            transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* スクロールバーの美しい隠蔽 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* シームレスなロード・フェードイン（Staggered Fade-in） */
+        .fade-in-stagger {
+            animation: fadeInStagger 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes fadeInStagger {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        /* 時計が優しく息吹くようなブレスアニメーション */
+        @keyframes clock-breath {
+            0% {
+                opacity: 0.95;
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0);
+            }
+            50% {
+                opacity: 1;
+                text-shadow: 0 0 40px rgba(255, 255, 255, 0.08);
+            }
+            100% {
+                opacity: 0.95;
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0);
+            }
+        }
+        .animate-clock-breath {
+            animation: clock-breath 8s infinite ease-in-out;
+        }
+
+        /* 時間が変わる瞬間のシームレスな縦スライド・フェードアニメーション（iOS風） */
+        .digit-animate {
+            animation: digit-flip 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes digit-flip {
+            0% {
+                opacity: 0;
+                transform: translateY(-12px);
+                filter: blur(2px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+    </style>
+</head>
+<body class="h-full text-zinc-400 bg-black selection:bg-zinc-800 selection:text-white overflow-x-hidden" id="body-element" style="--accent-color: #dfba73; --accent-light: rgba(223, 186, 115, 0.08); --accent-border: rgba(223, 186, 115, 0.15); --panel-bg: rgba(255,255,255,0.02); --panel-border: rgba(255,255,255,0.05); --panel-bg-hover: rgba(255,255,255,0.04); --accent-glow: rgba(223, 186, 115, 0.12); --accent-glow-sub: rgba(139, 163, 206, 0.05); --accent-glow-hover: rgba(223, 186, 115, 0.05);">
+
+    <!-- macOSダイナミック壁紙のようなオーラ背景 -->
+    <div class="aurora-bg-1"></div>
+    <div class="aurora-bg-2"></div>
+
+    <!-- メインシームレスコンテナ -->
+    <div class="min-h-full flex flex-col justify-between relative z-10 p-6 md:p-14 max-w-5xl mx-auto">
+        
+        <!-- ヘッダー -->
+        <header class="w-full flex justify-between items-center pb-6 mb-12 border-b border-zinc-200/20 dark:border-white/5 fade-in-stagger" style="animation-delay: 100ms;">
+            <div class="flex items-center gap-3">
+                <!-- Appleシグナル風オリジナルSVGロゴアイコン（滑らかな360度回転） -->
+                <svg class="w-5 h-5 transition-transform duration-1000 ease-out hover:rotate-[360deg]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="6" class="text-zinc-400 dark:text-zinc-600"/>
+                    <circle cx="50" cy="50" r="22" stroke="var(--accent-color)" stroke-width="6" stroke-dasharray="10 5"/>
+                    <circle cx="50" cy="50" r="8" fill="var(--accent-color)"/>
+                </svg>
+                <span class="text-[9px] font-mono-minimal tracking-[0.25em] text-zinc-500/85 uppercase select-none">Quiet Portal</span>
+            </div>
+
+            <!-- 高級感あふれる設定メニューボタン -->
+            <button id="settings-toggle-btn" class="px-3.5 py-1.5 rounded-full border border-zinc-200/50 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10 bg-white/20 dark:bg-white/[0.02] hover:bg-white/40 dark:hover:bg-white/[0.04] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white apple-transition flex items-center gap-2 text-[9px] font-mono-minimal tracking-widest active:scale-95" title="Preferences">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5" style="stroke-width: 1.5;"></i>
+                <span>PREFERENCES</span>
+            </button>
+        </header>
+
+        <!-- メインスペース -->
+        <main class="flex-grow flex flex-col items-center justify-center w-full my-auto py-8">
+            
+            <!-- 時計・日付（Appleタイポグラフィ：呼吸する極薄アニメーション ＆ 変わる瞬間だけのデジタルフリップ） -->
+            <div id="clock-container" class="text-center mb-16 select-none apple-transition fade-in-stagger" style="animation-delay: 250ms;">
+                <h1 id="clock" class="text-[5.5rem] sm:text-[7rem] md:text-[8.5rem] font-[100] tracking-tighter text-zinc-900 dark:text-white font-apple-clock leading-none drop-shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:scale-[1.03] transition-transform duration-[800ms] ease-out animate-clock-breath flex justify-center items-baseline">
+                    <span id="clock-ampm" class="text-lg sm:text-2xl font-normal tracking-wide text-zinc-450 dark:text-zinc-550 mr-4 hidden select-none"></span>
+                    <span id="clock-hours" class="inline-block transition-transform">00</span>
+                    <span id="clock-colon" class="inline-block px-1 select-none animate-pulse">:</span>
+                    <span id="clock-minutes" class="inline-block transition-transform">00</span>
+                </h1>
+                <p id="date-string" class="text-xs font-semibold tracking-[0.25em] text-zinc-400 dark:text-zinc-500 mt-5 uppercase apple-transition" style="animation: fadeInStagger 1.4s cubic-bezier(0.16, 1, 0.3, 1) 400ms both;">
+                    ---- . -- . --
+                </p>
+            </div>
+
+            <!-- 検索窓（Spotlight検索風：完全に一体感のあるデザイン、白さを排除したシームレス設計） -->
+            <div id="search-container" class="w-full max-w-lg mb-24 px-2 fade-in-stagger" style="animation-delay: 450ms;">
+                <form id="search-form" class="relative flex items-center group">
+                    <!-- 検索アイコン -->
+                    <div class="absolute left-5 text-zinc-400 group-focus-within:text-zinc-855 dark:group-focus-within:text-white transition-colors duration-500">
+                        <i data-lucide="search" class="w-4.5 h-4.5" style="stroke-width: 1.8;"></i>
+                    </div>
+                    
+                    <!-- シームレス入力欄 -->
+                    <input type="text" name="q" placeholder="Explore with Google..." required autocomplete="off"
+                        class="w-full py-4 pl-12 pr-14 bg-zinc-900/5 dark:bg-white/[0.02] border border-black/10 dark:border-white/5 focus:border-zinc-300 dark:focus:border-zinc-700 focus:bg-white/80 dark:focus:bg-black/50 rounded-2xl text-sm apple-transition text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-black/10 dark:focus:ring-white/10 shadow-lg group-focus-within:shadow-xl font-medium" />
+                    
+                    <!-- スマート送信矢印ボタン（白浮きを完全排除、フォーカス時にスッと浮き出す） -->
+                    <button type="submit" 
+                        class="absolute right-3.5 p-2 rounded-xl text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-white group-focus-within:text-zinc-900 dark:group-focus-within:text-white active:scale-75 transition-all duration-300 group-focus-within:translate-x-1"
+                        title="Search">
+                        <i data-lucide="arrow-right" class="w-4.5 h-4.5" style="stroke-width: 2.2;"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- ブックマーク（SAVED PORTALS） -->
+            <section class="w-full max-w-4xl fade-in-stagger" style="animation-delay: 600ms;">
+                <div class="flex items-center justify-between mb-6 px-2">
+                    <h2 class="text-[9px] font-bold tracking-[0.25em] text-zinc-500 font-mono-minimal uppercase flex items-center gap-2">
+                        <i data-lucide="compass" class="w-3.5 h-3.5" style="color: var(--accent-color); stroke-width: 1.5;"></i>
+                        Saved Portals
+                    </h2>
+                    <button id="add-bookmark-btn" class="text-[8px] font-mono-minimal tracking-widest px-3 py-1.5 rounded-full border border-zinc-200/50 dark:border-white/5 hover:border-zinc-300 dark:hover:border-white/10 bg-white/20 dark:bg-white/[0.02] text-zinc-650 dark:text-zinc-400 transition-all hover:text-zinc-900 dark:hover:text-white active:scale-90">
+                        <i data-lucide="plus" class="w-3 h-3" style="stroke-width: 1.5;"></i> ADD NODES
+                    </button>
+                </div>
+
+                <!-- ブックマークグリッド -->
+                <div id="bookmarks-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 px-2">
+                    <!-- JSで動的生成 -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- フッター -->
+        <footer class="w-full text-center py-5 mt-14 border-t border-zinc-200/20 dark:border-white/5 text-[9px] font-mono-minimal tracking-[0.2em] text-zinc-650 dark:text-zinc-650 flex flex-col sm:flex-row justify-between items-center gap-2 fade-in-stagger" style="animation-delay: 750ms;">
+            <p class="select-none">THINK DIFFERENT // MINIMAL</p>
+            <p>© 2026 seichan</p>
+        </footer>
+    </div>
+
+
+    <!-- ==============================================
+         プレミアム設定スライドパネル (Preferences)
+         ============================================== -->
+    <div id="settings-sidebar" class="fixed inset-y-0 right-0 w-full max-w-xs bg-zinc-100/95 dark:bg-black/95 border-l border-black/5 dark:border-white/5 backdrop-blur-3xl z-50 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col shadow-2xl" style="transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);">
+        <div class="p-6 border-b border-black/5 dark:border-white/5 flex items-center justify-between">
+            <h2 class="text-[10px] font-bold tracking-widest flex items-center gap-2 text-zinc-800 dark:text-zinc-300 font-mono-minimal uppercase">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4" style="stroke-width: 1.5;"></i> PREFERENCES
+            </h2>
+            <button id="settings-close-btn" class="p-2 rounded-full border border-black/5 dark:border-white/5 hover:bg-black/5 dark:hover:bg-white/5 text-zinc-500 hover:text-zinc-800 dark:hover:text-white transition-colors">
+                <i data-lucide="x" class="w-4 h-4" style="stroke-width: 1.5;"></i>
+            </button>
+        </div>
+
+        <div class="flex-grow overflow-y-auto p-6 space-y-7 no-scrollbar">
+            
+            <!-- 検索エンジンの切り替え機能 -->
+            <div>
+                <h3 class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-3 font-mono-minimal">// SEARCH ENGINE</h3>
+                <div class="grid grid-cols-1 gap-2" id="engine-selector-container">
+                    <button data-engine="google" class="engine-btn py-2 rounded-lg border border-black/5 dark:border-white/5 text-[9px] font-mono-minimal tracking-wider transition-all duration-300 active:scale-95">GOOGLE</button>
+                    <button data-engine="yahoo" class="engine-btn py-2 rounded-lg border border-black/5 dark:border-white/5 text-[9px] font-mono-minimal tracking-wider transition-all duration-300 active:scale-95">YAHOO JAPAN</button>
+                    <button data-engine="duckduckgo" class="engine-btn py-2 rounded-lg border border-black/5 dark:border-white/5 text-[9px] font-mono-minimal tracking-wider transition-all duration-300 active:scale-95">DUCKDUCKGO</button>
+                </div>
+            </div>
+
+            <!-- Appleアルミニウム・カラーパレット -->
+            <div>
+                <h3 class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-3 font-mono-minimal">// COLOR PALETTE</h3>
+                <div class="grid grid-cols-4 gap-2.5" id="color-selector-container">
+                    <!-- Starlight -->
+                    <button data-color="#dfba73" data-color-name="champagne" class="p-2 rounded-xl border border-black/5 dark:border-white/5 flex flex-col items-center justify-center gap-1 hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-90" title="Starlight">
+                        <span class="w-4 h-4 rounded-full bg-[#dfba73] shadow-[0_0_8px_rgba(223,186,115,0.4)]"></span>
+                        <span class="text-[8px] font-mono-minimal text-zinc-500 mt-1">OAT</span>
+                    </button>
+                    <!-- Silver -->
+                    <button data-color="#cbd5e1" data-color-name="blue" class="p-2 rounded-xl border border-black/5 dark:border-white/5 flex flex-col items-center justify-center gap-1 hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-90" title="Silver">
+                        <span class="w-4 h-4 rounded-full bg-[#cbd5e1] shadow-[0_0_8px_rgba(203,213,225,0.4)]"></span>
+                        <span class="text-[8px] font-mono-minimal text-zinc-500 mt-1">SLVR</span>
+                    </button>
+                    <!-- Midnight -->
+                    <button data-color="#38bdf8" data-color-name="sage" class="p-2 rounded-xl border border-black/5 dark:border-white/5 flex flex-col items-center justify-center gap-1 hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-90" title="Midnight">
+                        <span class="w-4 h-4 rounded-full bg-[#38bdf8] shadow-[0_0_8px_rgba(56,189,248,0.4)]"></span>
+                        <span class="text-[8px] font-mono-minimal text-zinc-500 mt-1">MDT</span>
+                    </button>
+                    <!-- Space Gray -->
+                    <button data-color="#94a3b8" data-color-name="spacegray" class="p-2 rounded-xl border border-black/5 dark:border-white/5 flex flex-col items-center justify-center gap-1 hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-90" title="Space Gray">
+                        <span class="w-4 h-4 rounded-full bg-[#94a3b8] shadow-[0_0_8px_rgba(148,163,184,0.4)]"></span>
+                        <span class="text-[8px] font-mono-minimal text-zinc-500 mt-1">GRAY</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ビジュアルテーマ -->
+            <div>
+                <h3 class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-3 font-mono-minimal">// VISUAL MODE</h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="theme-dark-btn" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-black/5 dark:border-white/10 font-mono-minimal text-[9px] text-zinc-500 dark:text-zinc-300 bg-transparent hover:bg-black/5 dark:hover:bg-white/5 tracking-wider active:scale-95">
+                        DARK [黒]
+                    </button>
+                    <button id="theme-light-btn" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-black/10 dark:border-white/5 font-mono-minimal text-[9px] text-zinc-500 dark:text-zinc-300 bg-transparent hover:bg-black/5 dark:hover:bg-white/5 tracking-wider active:scale-95">
+                        LIGHT [白]
+                    </button>
+                </div>
+            </div>
+
+            <!-- トグル設定 -->
+            <div>
+                <h3 class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-3 font-mono-minimal">// OPTIONS</h3>
+                <div class="space-y-4">
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <span class="text-[10px] font-mono-minimal text-zinc-600 dark:text-zinc-400">CLOCK_SHOW [表示]</span>
+                        <input type="checkbox" id="toggle-clock-show" class="sr-only peer" checked>
+                        <div class="relative w-10 h-5 bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] after:start-[1px] after:bg-zinc-400 after:rounded-full after:h-4 after:w-4.5 after:transition-all peer-checked:bg-zinc-300 dark:peer-checked:bg-white/15 peer-checked:after:bg-zinc-800 dark:peer-checked:after:bg-zinc-200"></div>
+                    </label>
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <span class="text-[10px] font-mono-minimal text-zinc-400">24H_CYCLE [時間表記]</span>
+                        <input type="checkbox" id="toggle-clock-24h" class="sr-only peer" checked>
+                        <div class="relative w-10 h-5 bg-white/5 border border-white/5 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[1px] start-[1px] after:bg-zinc-600 after:rounded-full after:h-4 after:w-4.5 after:transition-all peer-checked:bg-white/15 peer-checked:after:bg-zinc-200"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 初期化 -->
+            <div class="pt-6 border-t border-black/5 dark:border-white/5">
+                <button id="reset-all-btn" class="w-full py-2.5 px-4 rounded-xl border border-red-950/20 hover:bg-red-500/10 text-red-400 text-[10px] font-mono-minimal tracking-widest transition-all flex items-center justify-center gap-1.5 active:scale-95">
+                    RESET TO DEFAULT [初期化]
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==============================================
+         ブックマーク追加モーダル（SAVED NODES）
+         ============================================== -->
+    <div id="bookmark-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-zinc-950 border border-black/10 dark:border-white/10 rounded-3xl w-full max-sm shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300" id="bookmark-modal-card">
+            
+            <div class="p-4 border-b border-black/5 dark:border-white/5 flex items-center justify-between bg-black/[0.01]">
+                <h3 class="text-[10px] font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-2 font-mono-minimal tracking-widest" id="modal-title">
+                    CONNECT NODE
+                </h3>
+                <button id="bookmark-modal-close" class="p-1.5 rounded-full border border-black/5 dark:border-white/5 text-zinc-400 hover:text-rose-400">
+                    <i data-lucide="x" class="w-4 h-4" style="stroke-width: 1.2;"></i>
+                </button>
+            </div>
+
+            <form id="bookmark-form" class="p-6 space-y-4">
+                <input type="hidden" id="bookmark-edit-id">
+
+                <div>
+                    <label class="block text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-1.5 font-mono-minimal">NAME [サイト名]</label>
+                    <input type="text" id="bookmark-name-input" placeholder="例: GitHub" required autocomplete="off"
+                        class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-black/5 dark:border-white/5 text-zinc-800 dark:text-zinc-100 focus:border-zinc-300 dark:focus:border-white/10 rounded-2xl focus:outline-none text-xs font-medium" />
+                </div>
+
+                <div>
+                    <label class="block text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-1.5 font-mono-minimal">URL [アドレス]</label>
+                    <input type="text" id="bookmark-url-input" placeholder="例: github.com" required autocomplete="off"
+                        class="w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 border border-black/5 dark:border-white/5 text-zinc-800 dark:text-zinc-100 focus:border-zinc-300 dark:focus:border-white/10 rounded-2xl focus:outline-none text-xs font-medium" />
+                </div>
+
+                <div class="flex items-center gap-2.5 pt-2">
+                    <button type="button" id="modal-cancel-btn" class="flex-1 py-3 rounded-full border border-black/5 dark:border-white/5 text-zinc-500 font-mono-minimal text-[10px] tracking-widest hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95">
+                        ABORT [キャンセル]
+                    </button>
+                    <button type="submit" class="flex-1 py-3 rounded-full text-white dark:text-zinc-950 font-bold font-mono-minimal text-[10px] tracking-widest transition-colors active:scale-95" style="background-color: var(--accent-color);">
+                        CONFIRM [保存]
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ==============================================
+         確認ダイアログ
+         ============================================== -->
+    <div id="confirm-dialog" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white dark:bg-zinc-950 border border-black/5 dark:border-zinc-900 rounded-3xl w-full max-w-xs shadow-2xl p-6 text-center transform scale-95 opacity-0 transition-all duration-300" id="confirm-card">
+            <div class="w-12 h-12 rounded-full bg-zinc-100 dark:bg-white/5 border border-black/5 dark:border-white/5 flex items-center justify-center mx-auto mb-4 text-zinc-500 dark:text-zinc-300">
+                <i data-lucide="alert-circle" class="w-5 h-5" style="stroke-width: 1.2;"></i>
+            </div>
+            <h4 class="text-[11px] font-bold text-zinc-800 dark:text-zinc-300 font-mono-minimal mb-1 tracking-widest" id="confirm-title">ALERT</h4>
+            <p class="text-[10px] text-zinc-500 mb-5 font-medium leading-relaxed" id="confirm-desc">データを消去しますか？</p>
+            <div class="flex gap-2.5">
+                <button id="confirm-no-btn" class="flex-1 py-2.5 rounded-full border border-black/5 dark:border-white/5 text-zinc-500 font-mono-minimal text-[9px] tracking-widest hover:bg-black/5 dark:hover:bg-white/5 active:scale-95">
+                    CANCEL
+                </button>
+                <button id="confirm-yes-btn" class="flex-1 py-2.5 bg-black dark:bg-white text-white dark:text-zinc-950 font-bold font-mono-minimal text-[9px] tracking-widest transition-all rounded-full active:scale-95">
+                    CONFIRM
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==============================================
+         JavaScript制御ロジック
+         ============================================== -->
+    <script>
+        /* STREAMING_CHUNK: プリセットデータの設定 */
+        // --- プリセットブックマーク ---
+        // Google、Yahoo!に加え、Copilot、Geminiを設定
+        const defaultBookmarks = [
+            { id: "pre-1", name: "Google", url: "https://www.google.com" },
+            { id: "pre-2", name: "Yahoo! JAPAN", url: "https://www.yahoo.co.jp" },
+            { id: "pre-3", name: "Copilot", url: "https://copilot.microsoft.com" },
+            { id: "pre-4", name: "Gemini", url: "https://gemini.google.com" }
+        ];
+
+        // --- アプリ共通ステート ---
+        let appState = {
+            theme: 'dark', // デフォルトテーマを「ダーク（dark）」に再設定
+            neonColor: '#dfba73', // デフォルト: シャンパンゴールド
+            neonName: 'champagne',
+            pattern: 'none',
+            showClock: true,
+            is24h: true,
+            searchEngine: 'google', // デフォルトの検索エンジンをGoogleに設定
+            bookmarks: [...defaultBookmarks]
+        };
+
+        // --- DOM Elements ---
+        const bodyEl = document.getElementById('body-element');
+        const clockContainer = document.getElementById('clock-container');
+        const clockEl = document.getElementById('clock');
+        const dateEl = document.getElementById('date-string');
+        
+        const settingsToggleBtn = document.getElementById('settings-toggle-btn');
+        const settingsSidebar = document.getElementById('settings-sidebar');
+        const settingsCloseBtn = document.getElementById('settings-close-btn');
+        const currentYearEl = document.getElementById('current-year');
+        const bookmarksGrid = document.getElementById('bookmarks-grid');
+        
+        const addBookmarkBtn = document.getElementById('add-bookmark-btn');
+        const bookmarkModal = document.getElementById('bookmark-modal');
+        const bookmarkModalCard = document.getElementById('bookmark-modal-card');
+        const bookmarkModalClose = document.getElementById('bookmark-modal-close');
+        const bookmarkForm = document.getElementById('bookmark-form');
+        const modalTitle = document.getElementById('modal-title');
+        const cancelBtn = document.getElementById('modal-cancel-btn');
+        
+        // Settings inputs
+        const themeLightBtn = document.getElementById('theme-light-btn');
+        const themeDarkBtn = document.getElementById('theme-dark-btn');
+        const toggleClockShow = document.getElementById('toggle-clock-show');
+        const toggleClock24h = document.getElementById('toggle-clock-24h');
+        const resetAllBtn = document.getElementById('reset-all-btn');
+        const colorSelectorContainer = document.getElementById('color-selector-container');
+        const engineSelectorContainer = document.getElementById('engine-selector-container');
+
+        // Confirm Dialog
+        const confirmDialog = document.getElementById('confirm-dialog');
+        const confirmCard = document.getElementById('confirm-card');
+        const confirmTitle = document.getElementById('confirm-title');
+        const confirmDesc = document.getElementById('confirm-desc');
+        const confirmYesBtn = document.getElementById('confirm-yes-btn');
+        const confirmNoBtn = document.getElementById('confirm-no-btn');
+
+        /* STREAMING_CHUNK: ローカルストレージへのセーブ・ロード処理 */
+        // --- 状態管理: 保存＆ロード (ローカルストレージに完全保存) ---
+        function loadState() {
+            const saved = localStorage.getItem('quiet_start_page_state_v5');
+            if (saved) {
+                try {
+                    appState = { ...appState, ...JSON.parse(saved) };
+                } catch (e) {
+                    console.error("ステートのロードに失敗しました。デフォルト設定で起動します。");
+                }
+            }
+        }
+
+        // ステートをブラウザの安全な領域に保存する
+        function saveState() {
+            localStorage.setItem('quiet_start_page_state_v5', JSON.stringify(appState));
+        }
+
+        // --- 時計 & 日付の表示更新 (日本語での美しさを演出) ---
+        function updateClock() {
+            const now = new Date();
+            
+            let hoursVal = now.getHours();
+            const minutesVal = String(now.getMinutes()).padStart(2, '0');
+            let ampmVal = '';
+            
+            if (appState.is24h) {
+                hoursVal = String(hoursVal).padStart(2, '0');
+            } else {
+                ampmVal = hoursVal >= 12 ? 'PM' : 'AM';
+                hoursVal = hoursVal % 12;
+                hoursVal = hoursVal ? String(hoursVal).padStart(2, '0') : '12';
+            }
+
+            const hoursEl = document.getElementById('clock-hours');
+            const minutesEl = document.getElementById('clock-minutes');
+            const ampmEl = document.getElementById('clock-ampm');
+
+            // 12時間・24時間表記切り替え時のAM/PM制御とアニメーション
+            if (!appState.is24h) {
+                ampmEl.classList.remove('hidden');
+                if (ampmEl.textContent !== ampmVal) {
+                    animateDigitElement(ampmEl, ampmVal);
+                }
+            } else {
+                ampmEl.classList.add('hidden');
+                ampmEl.textContent = '';
+            }
+
+            // 「時」の値が変わったときだけアニメーションを適用して書き換える
+            if (hoursEl.textContent !== hoursVal) {
+                animateDigitElement(hoursEl, hoursVal);
+            }
+
+            // 「分」の値が変わったときだけアニメーションを適用して書き換える
+            if (minutesEl.textContent !== minutesVal) {
+                animateDigitElement(minutesEl, minutesVal);
+            }
+
+            // 日付と曜日のスマートな表示
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1;
+            const date = now.getDate();
+            const dayNames = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
+            const dayOfWeek = dayNames[now.getDay()];
+
+            dateEl.textContent = `${year}年 ${month}月${date}日 ${dayOfWeek}`;
+        }
+
+        // 時間が変化した要素に滑らかなフリップフェードアニメーションをトリガーする
+        function animateDigitElement(el, newValue) {
+            el.classList.remove('digit-animate');
+            void el.offsetWidth; // ブラウザにリフローを強制させてアニメーションを初期化
+            el.textContent = newValue;
+            el.classList.add('digit-animate');
+        }
+
+        // --- 選択された検索エンジンに応じたプレースホルダーの更新 ---
+        function updateSearchPlaceholder() {
+            const searchInput = document.querySelector('#search-container input[name="q"]');
+            if (!searchInput) return;
+            let engineName = 'Google';
+            if (appState.searchEngine === 'yahoo') engineName = 'Yahoo! JAPAN';
+            if (appState.searchEngine === 'duckduckgo') engineName = 'DuckDuckGo';
+            
+            searchInput.placeholder = `Explore with ${engineName}...`;
+        }
+
+        /* STREAMING_CHUNK: テーマおよびUIデザインのリアルタイム反映 */
+        // --- スタイルのリアルタイム適用 ---
+        function applyStyles() {
+            // アクセント色をカスタムCSS変数として登録
+            bodyEl.style.setProperty('--accent-color', appState.neonColor);
+            
+            const rgb = hexToRgb(appState.neonColor);
+            bodyEl.style.setProperty('--accent-light', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.08)`);
+            bodyEl.style.setProperty('--accent-border', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.2)`);
+            bodyEl.style.setProperty('--accent-glow', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.16)`);
+            bodyEl.style.setProperty('--accent-glow-sub', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.05)`);
+            bodyEl.style.setProperty('--accent-glow-hover', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.08)`);
+            bodyEl.style.setProperty('--accent-glow-hover-color', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.1)`);
+
+            // 設定用カラーボタンのハイライト
+            const colorBtns = colorSelectorContainer.querySelectorAll('button');
+            colorBtns.forEach(btn => {
+                if (btn.getAttribute('data-color-name') === appState.neonName) {
+                    btn.classList.add('border-zinc-400', 'dark:border-white/30', 'bg-black/5', 'dark:bg-white/10');
+                } else {
+                    btn.classList.remove('border-zinc-400', 'dark:border-white/30', 'bg-black/5', 'dark:bg-white/10');
+                }
+            });
+
+            // 検索エンジン選択ボタンのハイライト
+            const engineBtns = engineSelectorContainer.querySelectorAll('button');
+            engineBtns.forEach(btn => {
+                if (btn.getAttribute('data-engine') === appState.searchEngine) {
+                    btn.className = "engine-btn py-2 rounded-lg border border-zinc-400 dark:border-white/30 bg-black/5 dark:bg-white/10 text-[9px] font-mono-minimal tracking-wider text-zinc-900 dark:text-zinc-100 font-bold";
+                } else {
+                    btn.className = "engine-btn py-2 rounded-lg border border-black/5 dark:border-white/5 text-[9px] font-mono-minimal tracking-wider text-zinc-400 dark:text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5";
+                }
+            });
+
+            // プレースホルダーをセット
+            updateSearchPlaceholder();
+
+            // ダーク / ライト切り替え（目に優しい柔らかなコントラスト）
+            if (appState.theme === 'light') {
+                document.documentElement.classList.remove('dark');
+                bodyEl.classList.remove('bg-black', 'text-zinc-400');
+                bodyEl.classList.add('bg-zinc-100', 'text-zinc-500');
+                bodyEl.style.setProperty('--panel-bg', 'rgba(255, 255, 255, 0.7)');
+                bodyEl.style.setProperty('--panel-border', 'rgba(0, 0, 0, 0.04)');
+                bodyEl.style.setProperty('--panel-bg-hover', 'rgba(255, 255, 255, 1)');
+                
+                themeLightBtn.classList.add('border-zinc-300', 'text-zinc-900', 'bg-white', 'shadow-sm');
+                themeLightBtn.classList.remove('border-zinc-200', 'text-zinc-400');
+                themeDarkBtn.classList.add('border-zinc-200', 'text-zinc-400');
+                themeDarkBtn.classList.remove('border-zinc-300', 'text-zinc-900', 'bg-white', 'shadow-sm');
+                
+                // テキスト調整
+                clockEl.classList.remove('text-white');
+                clockEl.classList.add('text-zinc-900');
+            } else {
+                document.documentElement.classList.add('dark'); // 'dark'をドキュメントに追加
+                bodyEl.classList.add('bg-black', 'text-zinc-400');
+                bodyEl.classList.remove('bg-zinc-100', 'text-zinc-500');
+                bodyEl.style.setProperty('--panel-bg', 'rgba(255, 255, 255, 0.02)');
+                bodyEl.style.setProperty('--panel-border', 'rgba(255, 255, 255, 0.05)');
+                bodyEl.style.setProperty('--panel-bg-hover', 'rgba(255, 255, 255, 0.04)');
+                
+                themeDarkBtn.classList.add('border-white/10', 'text-zinc-200', 'bg-white/5');
+                themeDarkBtn.classList.remove('border-white/5', 'text-zinc-500');
+                themeLightBtn.classList.add('border-white/5', 'text-zinc-500');
+                themeLightBtn.classList.remove('border-white/10', 'text-zinc-200', 'bg-white/5');
+                
+                clockEl.classList.add('text-white');
+                clockEl.classList.remove('text-zinc-900');
+            }
+
+            // 表示の切り替え
+            clockContainer.style.display = appState.showClock ? 'block' : 'none';
+            toggleClockShow.checked = appState.showClock;
+            toggleClock24h.checked = appState.is24h;
+
+            // 追加・編集ボタン等の色更新
+            document.querySelectorAll('.edit-bm-btn, .delete-bm-btn, #add-bookmark-btn').forEach(btn => {
+                btn.style.setProperty('--accent-color', appState.neonColor);
+            });
+        }
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : { r: 113, g: 113, b: 122 };
+        }
+
+        /* STREAMING_CHUNK: ブックマーク表示処理 */
+        // --- ブックマークマネージャー ---
+        function getFaviconUrl(siteUrl) {
+            try {
+                const url = new URL(siteUrl);
+                return `https://www.google.com/s2/favicons?sz=64&domain=${url.hostname}`;
+            } catch (e) {
+                return "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%2371717a' stroke-width='1.5'><circle cx='12' cy='12' r='10'></circle></svg>";
+            }
+        }
+
+        function renderBookmarks() {
+            bookmarksGrid.innerHTML = '';
+            
+            if (appState.bookmarks.length === 0) {
+                bookmarksGrid.className = "flex flex-col items-center justify-center p-8 bg-black/[0.01] dark:bg-white/[0.01] rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800";
+                bookmarksGrid.innerHTML = `
+                    <div class="text-zinc-500 text-center font-mono-minimal">
+                        <i data-lucide="compass" class="w-5 h-5 mx-auto mb-2 opacity-45" style="stroke-width: 1.5;"></i>
+                        <p class="text-[10px] tracking-wider">No nodes registered</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            } else {
+                bookmarksGrid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 px-2";
+            }
+
+            appState.bookmarks.forEach(bm => {
+                let targetUrl = bm.url;
+                if (!/^https?:\/\//i.test(targetUrl)) {
+                    targetUrl = 'https://' + targetUrl;
+                }
+
+                const card = document.createElement('div');
+                card.className = "group relative p-3 rounded-2xl apple-panel apple-transition flex items-center gap-3 active:scale-95 duration-200 cursor-pointer";
+                
+                card.innerHTML = `
+                    <a href="${targetUrl}" class="flex items-center gap-2.5 flex-grow min-w-0" target="_blank" rel="noopener noreferrer">
+                        <div class="w-8 h-8 flex-shrink-0 bg-zinc-900/30 dark:bg-white/[0.02] border border-zinc-200/50 dark:border-white/5 rounded-xl flex items-center justify-center p-2 transition-transform group-hover:scale-110 duration-300">
+                            <img src="${getFaviconUrl(targetUrl)}" alt="${bm.name}" class="w-4 h-4 object-contain rounded" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; fill=&quot;none&quot; stroke=&quot;%2371717a&quot; stroke-width=&quot;1.5&quot;><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;></circle></svg>'">
+                        </div>
+                        <div class="min-w-0">
+                            <h4 class="text-xs font-semibold truncate text-zinc-750 dark:text-zinc-200 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors tracking-wide">${bm.name}</h4>
+                            <p class="text-[8px] text-zinc-400 dark:text-zinc-550 truncate mt-0.5 font-mono-minimal tracking-wider">${(new URL(targetUrl)).hostname}</p>
+                        </div>
+                    </a>
+                    
+                    <!-- アクションメニュー -->
+                    <div class="absolute right-1.5 top-1.5 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white dark:bg-zinc-900 py-0.5 px-1 rounded-lg border border-zinc-200 dark:border-zinc-800 shadow-sm z-20">
+                        <button class="edit-bm-btn p-1 text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200 active:scale-75" data-id="${bm.id}" title="編集">
+                            <i data-lucide="edit" class="w-3 h-3" style="stroke-width: 1.5;"></i>
+                        </button>
+                        <button class="delete-bm-btn p-1 text-zinc-400 hover:text-rose-500 transition-colors duration-200 active:scale-75" data-id="${bm.id}" title="削除">
+                            <i data-lucide="trash-2" class="w-3 h-3" style="stroke-width: 1.5;"></i>
+                        </button>
+                    </div>
+                `;
+
+                bookmarksGrid.appendChild(card);
+            });
+
+            lucide.createIcons();
+
+            // イベントバインド
+            document.querySelectorAll('.edit-bm-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openBookmarkModal(btn.getAttribute('data-id'));
+                });
+            });
+
+            document.querySelectorAll('.delete-bm-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = btn.getAttribute('data-id');
+                    const item = appState.bookmarks.find(b => b.id === id);
+                    if (item) {
+                        showConfirm(
+                            `NODE_KILL: "${item.name}"`, 
+                            "このブックマークリンクを削除します。よろしいですか？", 
+                            () => {
+                                appState.bookmarks = appState.bookmarks.filter(b => b.id !== id);
+                                saveState();
+                                renderBookmarks();
+                            }
+                        );
+                    }
+                });
+            });
+        }
+
+        /* STREAMING_CHUNK: ブックマーク編集モーダル処理 */
+        function openBookmarkModal(editId = null) {
+            bookmarkModal.classList.remove('hidden');
+            setTimeout(() => {
+                bookmarkModalCard.classList.remove('scale-95', 'opacity-0');
+                bookmarkModalCard.classList.add('scale-100', 'opacity-100');
+            }, 10);
+
+            if (editId) {
+                const item = appState.bookmarks.find(b => b.id === editId);
+                if (item) {
+                    modalTitle.innerHTML = `EDIT CONNECTION`;
+                    document.getElementById('bookmark-edit-id').value = editId;
+                    document.getElementById('bookmark-name-input').value = item.name;
+                    document.getElementById('bookmark-url-input').value = item.url;
+                }
+            } else {
+                modalTitle.innerHTML = `CONNECT NODE`;
+                document.getElementById('bookmark-edit-id').value = '';
+                bookmarkForm.reset();
+            }
+            lucide.createIcons();
+            document.getElementById('bookmark-name-input').focus();
+        }
+
+        function closeBookmarkModal() {
+            bookmarkModalCard.classList.remove('scale-100', 'opacity-100');
+            bookmarkModalCard.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                bookmarkModal.classList.add('hidden');
+                bookmarkForm.reset();
+            }, 300);
+        }
+
+        bookmarkForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const editId = document.getElementById('bookmark-edit-id').value;
+            const name = document.getElementById('bookmark-name-input').value.trim();
+            let url = document.getElementById('bookmark-url-input').value.trim();
+
+            if (!name || !url) return;
+
+            if (!/^https?:\/\//i.test(url)) {
+                url = 'https://' + url;
+            }
+
+            if (editId) {
+                appState.bookmarks = appState.bookmarks.map(bm => 
+                    bm.id === editId ? { ...bm, name, url } : bm
+                );
+            } else {
+                const newBm = {
+                    id: 'bm-' + Date.now(),
+                    name,
+                    url
+                };
+                appState.bookmarks.push(newBm);
+            }
+
+            saveState();
+            renderBookmarks();
+            closeBookmarkModal();
+        });
+
+
+        // --- 設定サイドバー制御 ---
+        function openSettings() {
+            settingsSidebar.classList.remove('translate-x-full');
+        }
+
+        function closeSettings() {
+            settingsSidebar.classList.add('translate-x-full');
+        }
+
+
+        // --- 確認ダイアログ ---
+        let currentConfirmCallback = null;
+
+        function showConfirm(title, message, callback) {
+            confirmTitle.textContent = title;
+            confirmDesc.textContent = message;
+            currentConfirmCallback = callback;
+
+            confirmDialog.classList.remove('hidden');
+            setTimeout(() => {
+                confirmCard.classList.remove('scale-95', 'opacity-0');
+                confirmCard.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeConfirm() {
+            confirmCard.classList.remove('scale-100', 'opacity-100');
+            confirmCard.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                confirmDialog.classList.add('hidden');
+                currentConfirmCallback = null;
+            }, 300);
+        }
+
+        confirmYesBtn.addEventListener('click', () => {
+            if (currentConfirmCallback) {
+                currentConfirmCallback();
+            }
+            closeConfirm();
+        });
+
+        confirmNoBtn.addEventListener('click', closeConfirm);
+
+
+        /* STREAMING_CHUNK: 各種イベントリスナー登録 */
+        // --- 各種イベントリスト ---
+
+        // カラーパレット
+        colorSelectorContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-color]');
+            if (!btn) return;
+            appState.neonColor = btn.getAttribute('data-color');
+            appState.neonName = btn.getAttribute('data-color-name');
+            saveState();
+            applyStyles();
+            renderBookmarks();
+        });
+
+        // 検索エンジン切り替え
+        engineSelectorContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-engine]');
+            if (!btn) return;
+            appState.searchEngine = btn.getAttribute('data-engine');
+            saveState();
+            applyStyles();
+        });
+
+        // テーマライト
+        themeLightBtn.addEventListener('click', () => {
+            appState.theme = 'light';
+            saveState();
+            applyStyles();
+        });
+
+        // テーマダーク
+        themeDarkBtn.addEventListener('click', () => {
+            appState.theme = 'dark';
+            saveState();
+            applyStyles();
+        });
+
+        // スイッチ
+        toggleClockShow.addEventListener('change', (e) => {
+            appState.showClock = e.target.checked;
+            saveState();
+            applyStyles();
+        });
+
+        // 24時間表記切り替え
+        toggleClock24h.addEventListener('change', (e) => {
+            appState.is24h = e.target.checked;
+            saveState();
+            updateClock();
+        });
+
+        // リセット
+        resetAllBtn.addEventListener('click', () => {
+            showConfirm(
+                "SYSTEM RESET",
+                "作成したすべてのブックマークを消去し、標準のミニマル設定に戻します。よろしいですか？",
+                () => {
+                    localStorage.removeItem('quiet_start_page_state_v5');
+                    appState = {
+                        theme: 'dark', // リセット時の標準をダークに変更
+                        neonColor: '#dfba73',
+                        neonName: 'champagne',
+                        pattern: 'none',
+                        showClock: true,
+                        is24h: true,
+                        searchEngine: 'google', // 検索エンジンもGoogleに初期化
+                        bookmarks: [...defaultBookmarks]
+                    };
+                    saveState();
+                    applyStyles();
+                    renderBookmarks();
+                    closeSettings();
+                }
+            );
+        });
+
+        // --- 検索フォームのサブミット制御 ---
+        const searchForm = document.getElementById('search-form');
+        searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const query = searchForm.querySelector('input[name="q"]').value.trim();
+            if (!query) return;
+
+            let url = '';
+            if (appState.searchEngine === 'google') {
+                url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            } else if (appState.searchEngine === 'yahoo') {
+                url = `https://search.yahoo.co.jp/search?p=${encodeURIComponent(query)}`;
+            } else if (appState.searchEngine === 'duckduckgo') {
+                url = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+            }
+
+            window.open(url, '_blank');
+            searchForm.querySelector('input[name="q"]').value = ''; // 入力後にリセット
+        });
+
+
+        /* STREAMING_CHUNK: DOM構築完了時イベントおよびPWAサービスワーカーの登録 */
+        // --- ロード完了時 ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // 保存データロード
+            loadState();
+            applyStyles();
+            renderBookmarks();
+
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // イベントバインドのバグ修正
+            settingsToggleBtn.addEventListener('click', openSettings);
+            settingsCloseBtn.addEventListener('click', closeSettings);
+            
+            addBookmarkBtn.addEventListener('click', () => openBookmarkModal());
+            bookmarkModalClose.addEventListener('click', closeBookmarkModal);
+            cancelBtn.addEventListener('click', closeBookmarkModal);
+
+            window.addEventListener('click', (e) => {
+                if (bookmarkModal.classList.contains('hidden') === false && e.target === bookmarkModal) {
+                    closeBookmarkModal();
+                }
+                if (confirmDialog.classList.contains('hidden') === false && e.target === confirmDialog) {
+                    closeConfirm();
+                }
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeBookmarkModal();
+                    closeSettings();
+                    closeConfirm();
+                }
+            });
+            
+            lucide.createIcons();
+
+            // PWAサービスワーカーの登録処理
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('PWA ServiceWorker registered successfully: ', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('PWA ServiceWorker registration failed: ', error);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
